@@ -1,0 +1,34 @@
+export const demoProviders = [
+  { _id: 'demo-arjun', userId: { _id: 'demo-arjun', name: 'Arjun Kumar', location: 'Coimbatore' }, category: 'Electrician', skills: ['Electrical repair', 'Wiring', 'Appliance installation'], serviceLocation: 'Coimbatore', description: 'Reliable residential electrician for wiring, switchboards, fans, and appliance installation.', pricing: 599, experience: 8, availability: true, verificationStatus: 'verified', averageRating: 4.8, reviewCount: 36 },
+  { _id: 'demo-priya', userId: { _id: 'demo-priya', name: 'Priya Sharma', location: 'Coimbatore' }, category: 'Plumber', skills: ['Pipe repair', 'Leak detection', 'Bathroom fittings'], serviceLocation: 'Coimbatore', description: 'Experienced plumber for leaks, blocked drains, bathroom fittings, and emergency repairs.', pricing: 499, experience: 6, availability: true, verificationStatus: 'verified', averageRating: 4.7, reviewCount: 28 },
+  { _id: 'demo-ravi', userId: { _id: 'demo-ravi', name: 'Ravi Menon', location: 'Coimbatore' }, category: 'Tutor', skills: ['Math', 'Science', 'Exam preparation'], serviceLocation: 'Coimbatore', description: 'Friendly home tutor for mathematics, science, and school exam preparation.', pricing: 399, experience: 7, availability: true, verificationStatus: 'verified', averageRating: 4.9, reviewCount: 42 },
+  { _id: 'demo-nisha', userId: { _id: 'demo-nisha', name: 'Nisha Patel', location: 'Coimbatore' }, category: 'Photography', skills: ['Portraits', 'Events', 'Product photography'], serviceLocation: 'Coimbatore', description: 'Creative photographer available for portraits, family events, and product shoots.', pricing: 2499, experience: 5, availability: true, verificationStatus: 'verified', averageRating: 4.8, reviewCount: 31 },
+  { _id: 'demo-vikram', userId: { _id: 'demo-vikram', name: 'Vikram Singh', location: 'Coimbatore' }, category: 'Carpenter', skills: ['Furniture repair', 'Custom shelves', 'Woodwork'], serviceLocation: 'Coimbatore', description: 'Skilled carpenter for furniture repair, custom shelves, doors, and small woodwork projects.', pricing: 699, experience: 10, availability: true, verificationStatus: 'verified', averageRating: 4.6, reviewCount: 24 },
+  { _id: 'demo-meera', userId: { _id: 'demo-meera', name: 'Meera Nair', location: 'Coimbatore' }, category: 'House Cleaning', skills: ['Deep cleaning', 'Kitchen cleaning', 'Move-in cleaning'], serviceLocation: 'Coimbatore', description: 'Thorough home and kitchen cleaning with flexible weekend appointments.', pricing: 799, experience: 4, availability: true, verificationStatus: 'verified', averageRating: 4.9, reviewCount: 39 },
+  { _id: 'demo-karthik', userId: { _id: 'demo-karthik', name: 'Karthik Raj', location: 'Coimbatore' }, category: 'Vehicle Mechanic', skills: ['Bike service', 'Car diagnostics', 'Battery repair'], serviceLocation: 'Coimbatore', description: 'On-call vehicle mechanic for routine servicing, diagnostics, and minor roadside repairs.', pricing: 549, experience: 9, availability: true, verificationStatus: 'verified', averageRating: 4.7, reviewCount: 33 },
+  { _id: 'demo-ananya', userId: { _id: 'demo-ananya', name: 'Ananya Das', location: 'Coimbatore' }, category: 'Graphic Design', skills: ['Branding', 'Social media', 'Print design'], serviceLocation: 'Coimbatore', description: 'Graphic designer creating clean brand identities, social posts, menus, and print materials.', pricing: 899, experience: 6, availability: true, verificationStatus: 'verified', averageRating: 4.8, reviewCount: 27 },
+  { _id: 'demo-suresh', userId: { _id: 'demo-suresh', name: 'Suresh Babu', location: 'Coimbatore' }, category: 'Painter', skills: ['Interior painting', 'Exterior painting', 'Wall touch-ups'], serviceLocation: 'Coimbatore', description: 'Interior and exterior painting for homes, offices, and small commercial spaces.', pricing: 1299, experience: 12, availability: true, verificationStatus: 'verified', averageRating: 4.6, reviewCount: 22 },
+  { _id: 'demo-divya', userId: { _id: 'demo-divya', name: 'Divya Iyer', location: 'Coimbatore' }, category: 'Home Cook', skills: ['Daily meals', 'Event catering', 'Vegetarian cooking'], serviceLocation: 'Coimbatore', description: 'Experienced home cook offering daily meals, family events, and vegetarian catering.', pricing: 449, experience: 5, availability: true, verificationStatus: 'verified', averageRating: 4.9, reviewCount: 35 },
+  { _id: 'demo-kavya', userId: { _id: 'demo-kavya', name: 'Kavya Rajan', location: 'Coimbatore' }, category: 'Makeup Artist', skills: ['Bridal makeup', 'Party makeup', 'Hair styling'], serviceLocation: 'Coimbatore', description: 'Professional makeup artist for weddings, parties, photo shoots, and special occasions.', pricing: 1499, experience: 7, availability: true, verificationStatus: 'verified', averageRating: 4.9, reviewCount: 46 },
+  { _id: 'demo-rohan', userId: { _id: 'demo-rohan', name: 'Rohan Kapoor', location: 'Coimbatore' }, category: 'Event Planner', skills: ['Wedding planning', 'Corporate events', 'Venue coordination'], serviceLocation: 'Coimbatore', description: 'Event planner for weddings, birthdays, corporate meetings, and complete occasion management.', pricing: 4999, experience: 9, availability: true, verificationStatus: 'verified', averageRating: 4.8, reviewCount: 38 },
+  { _id: 'demo-sanjay', userId: { _id: 'demo-sanjay', name: 'Sanjay Varma', location: 'Coimbatore' }, category: 'Technician', skills: ['Computer repair', 'Printer repair', 'CCTV installation'], serviceLocation: 'Coimbatore', description: 'Technical support for computers, printers, network devices, and CCTV installation.', pricing: 649, experience: 8, availability: true, verificationStatus: 'verified', averageRating: 4.7, reviewCount: 29 },
+  { _id: 'demo-leena', userId: { _id: 'demo-leena', name: 'Leena George', location: 'Coimbatore' }, category: 'Web Developer', skills: ['Website development', 'React', 'E-commerce'], serviceLocation: 'Coimbatore', description: 'Web developer creating responsive business websites, portfolios, and e-commerce stores.', pricing: 2999, experience: 6, availability: true, verificationStatus: 'verified', averageRating: 4.9, reviewCount: 34 },
+];
+
+export function filterDemoProviders({ q = '', category = '', location = '' } = {}) {
+  const query = q.trim().toLowerCase();
+  const categoryQuery = category.trim().toLowerCase();
+  const locationQuery = location.trim().toLowerCase();
+  return demoProviders.filter((provider) => {
+    const haystack = [
+      provider.category,
+      provider.description,
+      provider.serviceLocation,
+      provider.userId.name,
+      ...provider.skills,
+    ].join(' ').toLowerCase();
+    return (!query || haystack.includes(query))
+      && (!categoryQuery || provider.category.toLowerCase().includes(categoryQuery))
+      && (!locationQuery || provider.serviceLocation.toLowerCase().includes(locationQuery));
+  });
+}
