@@ -16,7 +16,7 @@ const app = express();
 app.disable('x-powered-by');
 const clientOrigins = [
   'http://localhost:5173',
-  'https://kamaleshct1-iota.vercel.app',
+  'https://kamaleshct1-iota.vercel.app', 
   ...(process.env.CLIENT_ORIGIN || '').split(',').map((origin) => origin.trim()).filter(Boolean),
 ];
 app.use(cors({
