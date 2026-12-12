@@ -14,8 +14,13 @@ import { errorHandler, notFound } from './middleware/errors.js';
 
 const app = express();
 app.disable('x-powered-by');
+const clientOrigins = [
+  'http://localhost:5173',
+  'https://kamaleshct1-iota.vercel.app',
+  ...(process.env.CLIENT_ORIGIN || '').split(',').map((origin) => origin.trim()).filter(Boolean),
+];
 app.use(cors({
-  origin: process.env.CLIENT_ORIGIN ? process.env.CLIENT_ORIGIN.split(',').map((item) => item.trim()) : 'http://localhost:5173',
+  origin: [...new Set(clientOrigins)],
 }));
 app.use(express.json({ limit: '1mb' }));
 app.use('/api/auth', rateLimit({ windowMs: 15 * 60 * 1000, limit: 30 }), authRoutes);

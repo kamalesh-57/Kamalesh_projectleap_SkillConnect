@@ -1,9 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import api from '../services/api.js';
+import api, { getErrorMessage } from '../services/api.js';
 import { useAuth } from '../context/useAuth.js';
 import { Loading, Notice } from '../components/Notice.jsx';
-import { demoProviders } from '../data/demoProviders.js';
 
 export default function ProviderPage() {
   const { id } = useParams();
@@ -16,16 +15,7 @@ export default function ProviderPage() {
   useEffect(() => {
     api.get(`/providers/${id}`)
       .then(({ data }) => { setProvider(data.provider); setReviews(data.reviews); })
-      .catch(() => {
-        const demo = demoProviders.find((item) => item.userId._id === id);
-        if (demo) {
-          setProvider(demo);
-          setReviews([]);
-          setError('');
-        } else {
-          setError('Provider not found.');
-        }
-      })
+      .catch((requestError) => setError(getErrorMessage(requestError)))
       .finally(() => setLoading(false));
   }, [id]);
 

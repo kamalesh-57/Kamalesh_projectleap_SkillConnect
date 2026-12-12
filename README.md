@@ -42,6 +42,13 @@ Open <http://localhost:5173>. Vite forwards `/api` requests to `http://localhost
 
 For production builds, run `npm run build` in `frontend`. Start the API with `npm start` in `backend`.
 
+## Production deployment
+
+- **Vercel:** Set the project root directory to `frontend`, the build command to `npm run build`, and the output directory to `dist`. Set `VITE_API_URL` to `https://kamaleshct1-1.onrender.com/api`. The `frontend/vercel.json` rewrite serves the SPA for direct routes such as `/register`, `/login`, and `/dashboard`.
+- **Render:** Set the service root directory to `backend`, the build command to `npm ci`, and the start command to `npm start`. Configure `MONGODB_URI` and a `JWT_SECRET` of at least 32 characters. Set `CLIENT_ORIGIN=https://kamaleshct1-iota.vercel.app` (additional comma-separated origins are supported).
+
+Provider accounts are created with the `provider` role, but listings remain hidden from the public providers endpoint until the profile is completed, marked verified by an admin, and available. An empty `providers` array is therefore valid when no listings meet those conditions.
+
 ## Workflows
 
 - Customers register, search verified providers by service/category/location, send requests, cancel pending requests, track status, and review completed bookings.

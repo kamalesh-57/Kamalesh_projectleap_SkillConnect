@@ -1,9 +1,8 @@
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import api from '../services/api.js';
+import api, { getErrorMessage } from '../services/api.js';
 import ProviderGrid from '../components/ProviderGrid.jsx';
 import { Loading, Notice } from '../components/Notice.jsx';
-import { filterDemoProviders } from '../data/demoProviders.js';
 
 export default function BrowsePage() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -16,10 +15,10 @@ export default function BrowsePage() {
     const params = Object.fromEntries([...searchParams.entries()].filter(([, value]) => value));
     api.get('/providers', { params })
       .then(({ data }) => { if (active) { setProviders(data.providers); setError(''); } })
-      .catch(() => {
+      .catch((requestError) => {
         if (active) {
-          setProviders(filterDemoProviders(params));
-          setError('');
+          setProviders([]);
+          setError(getErrorMessage(requestError));
         }
       })
       .finally(() => { if (active) setLoading(false); });

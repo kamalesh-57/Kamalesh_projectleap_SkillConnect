@@ -1,9 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import api from '../services/api.js';
+import api, { getErrorMessage } from '../services/api.js';
 import ProviderGrid from '../components/ProviderGrid.jsx';
-import { Loading } from '../components/Notice.jsx';
-import { demoProviders } from '../data/demoProviders.js';
+import { Loading, Notice } from '../components/Notice.jsx';
 
 const categories = [
   { icon: '⌂', title: 'Home services', tags: 'Electricians · Plumbers · Mechanics', query: 'Electrician' },
@@ -15,6 +14,7 @@ const categories = [
 export default function HomePage() {
   const [providers, setProviders] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
   const [service, setService] = useState('');
   const [location, setLocation] = useState('');
   const navigate = useNavigate();
@@ -22,7 +22,10 @@ export default function HomePage() {
   useEffect(() => {
     api.get('/providers')
       .then(({ data }) => setProviders(data.providers.slice(0, 3)))
-      .catch(() => setProviders(demoProviders.slice(0, 3)))
+      .catch((requestError) => {
+        setProviders([]);
+        setError(getErrorMessage(requestError));
+      })
       .finally(() => setLoading(false));
   }, []);
 
@@ -79,6 +82,7 @@ export default function HomePage() {
             <div><span className="eyebrow">MEET YOUR NEXT FAVORITE PRO</span><h2>Skilled people. Nearby.</h2><p>Browse verified professionals offering services in your community.</p></div>
             <Link className="text-link" to="/services">See all providers <span>→</span></Link>
           </div>
+          {error && <Notice>{error}</Notice>}
           {loading ? <Loading label="Finding local professionals…" /> : <ProviderGrid providers={providers} />}
         </div>
       </section>

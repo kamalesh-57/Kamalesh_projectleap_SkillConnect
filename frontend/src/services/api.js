@@ -1,8 +1,23 @@
 
 import axios from 'axios';
 
+const renderApiUrl = 'https://kamaleshct1-1.onrender.com';
+const configuredApiUrl = import.meta.env.VITE_API_URL?.trim();
+const invalidProductionApiUrl = Boolean(
+  import.meta.env.PROD && configuredApiUrl && !/^https:\/\//i.test(configuredApiUrl),
+);
+
+if (invalidProductionApiUrl) {
+  console.error('VITE_API_URL must be an absolute HTTPS backend URL in production. Using the configured Render backend.');
+}
+
+const apiUrl = invalidProductionApiUrl
+  ? renderApiUrl
+  : configuredApiUrl || (import.meta.env.DEV ? '/api' : renderApiUrl);
+const apiBaseUrl = apiUrl.replace(/\/+$/, '');
+
 const api = axios.create({
- baseURL: 'https://kamaleshct1-1.onrender.com/api',
+  baseURL: apiBaseUrl.endsWith('/api') ? apiBaseUrl : `${apiBaseUrl}/api`,
   timeout: 30000
 });
 
