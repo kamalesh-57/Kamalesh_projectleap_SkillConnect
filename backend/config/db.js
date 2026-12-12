@@ -6,3 +6,6 @@ export async function connectDatabase() {
   await mongoose.connect(uri);
   console.log(`MongoDB connected: ${mongoose.connection.host}`);
 }
+
+
+
