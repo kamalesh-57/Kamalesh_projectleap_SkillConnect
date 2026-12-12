@@ -14,14 +14,24 @@ import { errorHandler, notFound } from './middleware/errors.js';
 
 const app = express();
 app.disable('x-powered-by');
+
 const clientOrigins = [
   'http://localhost:5173',
-  'https://kamaleshct1-iota.vercel.app', 
-  ...(process.env.CLIENT_ORIGIN || '').split(',').map((origin) => origin.trim()).filter(Boolean),
+  'https://skill-connect-self.vercel.app',
+  'https://kamaleshct1-iota.vercel.app',
+  ...(process.env.CLIENT_ORIGIN || '')
+    .split(',')
+    .map((origin) => origin.trim())
+    .filter(Boolean),
 ];
+
 app.use(cors({
-  origin: [...new Set(clientOrigins)],
+  origin: clientOrigins,
+  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
+  optionsSuccessStatus: 204,
 }));
+
 app.use(express.json({ limit: '1mb' }));
 app.use('/api/auth', authRoutes);
 app.use('/api/providers', providerRoutes);
