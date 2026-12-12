@@ -2,7 +2,7 @@
 import axios from 'axios';
 
 const api = axios.create({
-  baseURL: 'https://kamaleshct1-1.onrender.com/api',
+ baseURL: 'https://kamaleshct1-1.onrender.com/api',
   timeout: 30000
 });
 
