@@ -23,7 +23,7 @@ app.use(cors({
   origin: [...new Set(clientOrigins)],
 }));
 app.use(express.json({ limit: '1mb' }));
-app.use('/api/auth', rateLimit({ windowMs: 15 * 60 * 1000, limit: 30 }), authRoutes);
+app.use('/api/auth', authRoutes);
 app.use('/api/providers', providerRoutes);
 app.use('/api/bookings', bookingRoutes);
 app.use('/api/reviews', reviewRoutes);
